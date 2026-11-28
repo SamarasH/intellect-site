@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Automotive Aftermarket · Pricing | Intellect</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Automotive Aftermarket · Pricing | Intellect</title><meta name="intellect-pricing-snapshot" content="f22a036f37462b830237d664a621bf3915a1a695218a7bfefcc79763ff9275e3">
 <style>
 :root{--ink:#172f33;--sub:#4c6266;--line:#c7d4d1;--paper:#fafbf8;--green:#126b5a;--pale:#e5f0ea}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#102e35;color:white}header .inner{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.9rem}.inner,main{width:min(1180px,calc(100% - 3rem));margin:auto}header a{color:#d7eee4}a{color:#075f57;text-underline-offset:3px}main{padding-block:2.4rem 4rem}h1,h2,p{margin:0}h1{font-size:clamp(2.3rem,4vw,3.75rem);letter-spacing:-.055em;line-height:1.05}h2{font-size:1.6rem;letter-spacing:-.035em;margin-bottom:.45rem}p,small{color:var(--sub)}.lead{font-size:1.08rem;margin:.65rem 0 1.2rem}button,select{font:inherit;color:var(--ink);border:1px solid #88a39e;border-radius:4px;padding:.4rem .7rem;background:white}button{cursor:pointer}button:disabled{opacity:.6}.tools,.filters,.metrics{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}.tools{justify-content:space-between}.metrics{align-items:stretch;background:var(--pale);border-block:1px solid #c0d6cc;margin:1.3rem 0;gap:0}.metrics div{flex:1 1 150px;padding:.85rem 1rem}.metrics b{font-size:1.55rem;display:block}.metrics small,td small{display:block}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.55rem .65rem}th{font-size:.79rem;letter-spacing:.025em;color:var(--sub);white-space:nowrap}td{font-size:.92rem}tbody tr:hover{background:#f0f5f1}.rail{display:block;background:#dce8e1;height:4px;width:5.7rem;margin-top:.3rem}.rail i{height:100%;display:block;background:var(--green)}section,details{margin-top:2rem}.filters{margin:1rem 0}.note{font-size:.94rem;margin:.8rem 0;max-width:100ch}.finding{margin-top:1rem;border-left:3px solid var(--green);padding:.6rem .9rem;background:var(--pale);color:var(--ink)}summary{cursor:pointer;font-size:1.15rem;font-weight:650}small{font-size:.83rem}#status{color:var(--green)}@media(max-width:600px){.inner,main{width:calc(100% - 2rem)}main{padding-top:1.5rem}td,th{padding:.45rem}.metrics div{flex-basis:45%}header a{font-size:.85rem}}@media print{.filters,button,header a,#status{display:none}.scroll{overflow:visible}table{font-size:10pt}main{width:100%}}
 
@@ -74,7 +74,7 @@ main{padding-top:1.55rem}.intro h2{font-size:clamp(2rem,4vw,3.15rem);letter-spac
 
 </style></head><body class="intellect-study"><main>
 <header class="reportmast"><div class="masttop"><a class="mastbrand" href="./">Intellect</a><span>Market &amp; Competitive Intelligence</span></div><h1>Automotive Aftermarket · Pricing</h1><div class="mastline"></div><p class="mastsub">Compare parts prices, freight and delivery across Germany and France. Choose an OE reference, market segment or exact manufacturer article.</p></header>
-<div class="intro"><div><h2>Price benchmark</h2><p class="lead">7 OE references across 5 part types · All prices in EUR, excluding VAT</p></div><div class="refreshbox"><small>Price snapshot · 27 Nov 2026 · 23:23 CET</small></div></div>
+<div class="intro"><div><h2>Price benchmark</h2><p class="lead">7 OE references across 5 part types · All prices in EUR, excluding VAT</p></div><div class="refreshbox"><small>Price snapshot · 27 Nov 2026 · 23:23 CET</small><button id="check-snapshot" type="button">Check for latest prices</button></div></div>
 <div class="tools"><div class="selectors"><label class="choice" for="country">Delivery country<select id="country"><option value="DE">Germany</option><option value="FR">France</option></select></label><label class="choice" for="sku">OE reference<select id="sku"><option value="front">Front brake pad set · 5Q0 698 151 F</option><option value="rear">Rear brake pad set · 1K0 698 451 J</option><option value="air">Engine air filter · 1K0 129 620 D</option><option value="plug">Spark plug · 101 000 033 AA</option><option value="belt">Accessory drive belt · 03G 903 137 B</option><option value="oil">Oil filter · 03C 115 561 H</option><option value="oil2">Oil filter · 04E 115 561 H</option></select></label></div></div><p id="status" role="status"></p>
 <section class="panel" data-group="front" data-country="DE" >
     <h2>Front brake pad set <span>OE 5Q0 698 151 F</span></h2>
@@ -577,6 +577,33 @@ function fromHash(){
 picker.onchange=country.onchange=()=>{location.hash=country.value.toLowerCase()+'/'+picker.value;selectPart();};
 window.addEventListener('hashchange',fromHash);
 for(const panel of panels){panel.addEventListener('change',()=>filter(panel));}fromHash();
+const checkSnapshot=document.querySelector('#check-snapshot');
+if (checkSnapshot) {
+  const status=document.querySelector('#status');
+  const marker='meta[name="intellect-pricing-snapshot"]';
+  checkSnapshot.onclick=async()=>{
+    checkSnapshot.disabled=true;
+    status.textContent='Checking Intellect for a newer verified snapshot…';
+    const url=new URL(location.href);
+    url.searchParams.set('snapshot',Date.now());
+    try {
+      const response=await fetch(url,{cache:'no-store'});
+      if (!response.ok) throw Error('Snapshot unavailable');
+      const page=new DOMParser().parseFromString(await response.text(),'text/html');
+      const revision=page.querySelector(marker)?.content;
+      if (!revision) throw Error('Snapshot unavailable');
+      if (revision!==document.querySelector(marker).content) {
+        location.replace(url.href);
+        return;
+      }
+      status.textContent='You’re viewing the latest published prices.';
+    } catch {
+      status.textContent='Couldn’t check for new prices. The current snapshot is still available.';
+    } finally {
+      checkSnapshot.disabled=false;
+    }
+  };
+}
 const refresh=document.querySelector('#refresh');
 if (refresh) {
   const status=document.querySelector('#status');
