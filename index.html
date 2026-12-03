@@ -1,217 +1,123 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Intellect — Market &amp; Competitive Intelligence</title>
-<meta name="description" content="Market intelligence consulting for strategy, growth and investment decisions. Source-backed research, transparent market models and independent challenge.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* design system: warm editorial — aligned with the report skin (render.py tokens) */
-:root{
-  --bg:oklch(0.985 0.006 85); --surface:oklch(0.997 0.004 85); --ink:oklch(0.27 0.045 255);
-  --muted:oklch(0.55 0.03 255); --line:oklch(0.90 0.008 90);
-  --primary:oklch(0.55 0.13 165); --primary-2:oklch(0.62 0.13 165); --cta:oklch(0.46 0.12 165);
-  --ink-2:oklch(0.22 0.04 255);
-  --serif:'Fraunces','Iowan Old Style',Georgia,serif;
-  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --r:14px; --maxw:1080px;
-}
-*{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; }
-body{ margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans);
-      -webkit-font-smoothing:antialiased; }
-a{ color:var(--primary); text-decoration:none; }
-a:focus-visible, button:focus-visible{ outline:3px solid var(--primary-2); outline-offset:2px; border-radius:6px; }
-.wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
-h1,h2,h3{ font-family:var(--serif); font-weight:600; letter-spacing:-.01em; }
-.mono{ font-family:var(--mono); letter-spacing:-.01em; }
-/* top nav */
-.nav{ position:sticky; top:0; z-index:50; background:rgba(248,250,252,.85);
-      -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
-.nav .wrap{ display:flex; align-items:center; gap:24px; height:58px; }
-.brand{ font-family:var(--mono); font-weight:700; color:var(--ink-2); font-size:15px; }
-.brand b{ color:var(--primary); }
-.nav .links{ display:flex; gap:22px; margin-left:auto; }
-.nav .links a{ font-size:13.5px; font-weight:600; color:var(--muted); }
-.nav .links a:hover{ color:var(--primary); }
-/* hero */
-.hero{ background:radial-gradient(1100px 420px at 70% -10%,color-mix(in oklch,var(--primary) 15%,var(--bg)) 0%,transparent 60%),var(--bg);
-       padding:74px 0 56px; border-bottom:1px solid var(--line); }
-.hero h1{ font-size:clamp(32px,5.2vw,54px); }
-.eyebrow{ display:inline-block; font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.14em;
-          text-transform:uppercase; color:var(--cta); background:color-mix(in oklch,var(--primary) 13%,var(--bg)); padding:5px 12px; border-radius:999px; }
-.hero h1{ font-size:clamp(30px,5vw,50px); line-height:1.08; margin:18px 0 16px; max-width:18ch; color:var(--ink-2); }
-.hero h1 .hl{ color:var(--primary); }
-.lede{ font-size:18px; color:#334155; max-width:62ch; margin:0 0 26px; }
-.cta{ display:flex; gap:12px; flex-wrap:wrap; }
-.btn{ display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:15px; padding:12px 22px;
-      border-radius:11px; cursor:pointer; transition:transform .2s, box-shadow .2s, background .2s; }
-.btn.primary{ background:var(--primary); color:#fff; }
-.btn.primary:hover{ background:var(--cta); transform:translateY(-2px); box-shadow:0 8px 20px color-mix(in oklch,var(--primary) 30%,transparent); }
-.btn.ghost{ border:1px solid var(--line); color:var(--ink); background:var(--surface); }
-.btn.ghost:hover{ border-color:var(--primary-2); color:var(--primary); }
-.stats{ display:flex; gap:40px; flex-wrap:wrap; margin-top:38px; }
-.stat .n{ font-family:var(--mono); font-size:26px; font-weight:700; color:var(--ink-2);
-          font-variant-numeric:tabular-nums; }
-.stat .l{ font-size:13px; color:var(--muted); }
-/* sections */
-section{ padding:60px 0; }
-.kicker{ font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
-h2{ font-size:clamp(24px,3.4vw,32px); margin:8px 0 6px; color:var(--ink-2); }
-.sub{ color:var(--muted); margin:0 0 28px; max-width:64ch; }
-/* portfolio grid */
-.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
-.card{ display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line);
-       border-top:4px solid var(--c,var(--primary)); border-radius:var(--r); padding:22px 22px 20px;
-       transition:transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
-.card:hover{ transform:translateY(-6px); box-shadow:0 16px 40px rgba(15,23,42,.10); }
-.tag{ font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.03em; color:#fff;
-      background:var(--c,var(--primary)); border-radius:6px; padding:2px 9px; align-self:flex-start; }
-.card h3{ font-size:19px; margin:14px 0 6px; color:var(--ink-2); }
-.card p{ color:#475569; font-size:14.5px; margin:0 0 16px; flex:1; }
-.chips{ display:flex; gap:6px; flex-wrap:wrap; margin:0 0 14px; }
-.chip{ font-family:var(--mono); font-size:11px; color:#475569; border:1px solid var(--line); border-radius:999px; padding:2px 9px; }
-.go{ font-weight:600; color:var(--c,var(--primary)); display:inline-flex; align-items:center; gap:6px; }
-.card:hover .go .arr{ transform:translateX(4px); }
-.arr{ transition:transform .25s; }
-/* method */
-.method{ background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-.steps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:8px; }
-.step{ background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:18px; }
-.step .s{ width:30px; height:30px; border-radius:8px; background:var(--primary); color:#fff; font-family:var(--mono);
-          font-weight:700; display:flex; align-items:center; justify-content:center; margin-bottom:10px; }
-.step h4{ font-family:var(--mono); margin:0 0 4px; font-size:14px; color:var(--ink-2); }
-.step p{ margin:0; font-size:13.5px; color:#475569; }
-.tiers{ display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; }
-.tier{ font-family:var(--mono); font-size:12px; font-weight:600; color:#fff; border-radius:7px; padding:4px 11px; }
-/* footer */
-footer{ border-top:1px solid var(--line); padding:34px 0 56px; color:var(--muted); font-size:14px; }
-footer a{ font-weight:600; }
-.muted{ color:var(--muted); font-size:13px; }
-/* motion-driven: scroll reveal (accessible) */
-.reveal{ opacity:0; transform:translateY(18px); transition:opacity .55s ease-out, transform .55s cubic-bezier(.2,.7,.2,1); }
-.reveal.in{ opacity:1; transform:none; }
-@media (prefers-reduced-motion:reduce){
-  *{ scroll-behavior:auto; }
-  .reveal{ opacity:1; transform:none; transition:none; }
-  .card:hover,.btn.primary:hover{ transform:none; }
-}
-@media (max-width:640px){ .nav .links{ display:none; } .stats{ gap:24px; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Intellect | Market &amp; Competitive Intelligence</title>
+  <meta name="description" content="Market intelligence consulting for strategy, growth and investment decisions. Source-backed research, transparent market models and independent challenge.">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" data-site-header>
+    <div class="site-wrap header-inner">
+      <a class="site-name" href="./">Intellect</a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#method">Approach</a>
+        <a href="#stack">Evidence</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-<nav class="nav"><div class="wrap">
-  <span class="brand">Intel<b>lect</b></span>
-  <div class="links"><a href="#work">Work</a><a href="#method">Approach</a><a href="#stack">Evidence</a><a href="#contact">Contact</a></div>
-</div></nav>
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="site-wrap hero-inner" data-stagger>
+        <ul class="topic-list" role="list" data-reveal>
+          <li>Market Intelligence</li>
+          <li>Competitive Pricing</li>
+          <li>Investment Research</li>
+        </ul>
+        <h1 id="page-title" data-reveal>Market Intelligence for <span>Strategy &amp; Investment</span></h1>
+        <p class="lede" data-reveal>I use source-backed research and transparent market models to help you assess opportunities, understand competition and test the assumptions behind your next move.</p>
+        <div class="actions" data-reveal>
+          <a class="button" href="#work">View project reports</a>
+          <a class="button button-secondary" href="#contact">Discuss your project</a>
+        </div>
+      </div>
+      <dl class="site-wrap focus-grid" aria-label="Research focus" data-stagger>
+        <div data-reveal><dt>Opportunity</dt><dd>Market size, growth and scenarios</dd></div>
+        <div data-reveal><dt>Competition</dt><dd>Positioning and routes to market</dd></div>
+        <div data-reveal><dt>Decisions</dt><dd>Implications, risks and priorities</dd></div>
+      </dl>
+    </section>
 
-<header class="hero"><div class="wrap reveal">
-  <span class="eyebrow">Market &amp; Competitive Intelligence</span>
-  <h1>Market intelligence for <span class="hl">strategy, growth and investment decisions</span>.</h1>
-  <p class="lede">Source-backed research, transparent market models and independent challenge.
-     I help you assess opportunities, understand competition and test the assumptions behind your next move.</p>
-  <div class="cta">
-    <a class="btn primary" href="#work">View the work <span class="arr">&rarr;</span></a>
-    <a class="btn ghost" href="#contact">Discuss your project</a>
-  </div>
-  <div class="stats">
-    <div class="stat"><div class="n">Opportunity</div><div class="l">market size, growth and scenarios</div></div>
-    <div class="stat"><div class="n">Competition</div><div class="l">positioning and routes to market</div></div>
-    <div class="stat"><div class="n">Decisions</div><div class="l">implications, risks and priorities</div></div>
-  </div>
-</div></header>
+    <section id="work" class="site-frame band" aria-labelledby="work-title">
+      <div class="section-intro" data-stagger>
+        <h2 id="work-title" data-reveal>Project reports</h2>
+        <p data-reveal>Explore the findings, market models and evidence behind each study. Research previews explain their qualifications and review status. The pricing dashboard shows verified offers.</p>
+      </div>
+      <div class="report-grid" data-stagger>
+        <a class="report-tile" href="Automotive_Brake_Pads_For_Passenger_Cars_Market_Landscape.html" data-reveal>
+          <p class="eyebrow">Market research</p>
+          <h3>Passenger-car Brake Pads</h3>
+          <p>EU27 replacement demand, market scenarios, manufacturers and distribution, including the implications of regenerative braking and Euro 7.</p>
+          <span class="report-link">View report</span>
+        </a>
+        <a class="report-tile" href="EV_Charging_Infrastructure_Landscape.html" data-reveal>
+          <p class="eyebrow">Market research</p>
+          <h3>EV Charging Infrastructure</h3>
+          <p>EU27 charging infrastructure, including demand scenarios, competition, channels and regulation. Model review is pending.</p>
+          <span class="report-link">View report</span>
+        </a>
+        <a class="report-tile" href="Automotive_Aftermarket_Market_Landscape.html" data-reveal>
+          <p class="eyebrow">Competitive pricing</p>
+          <h3>Automotive Aftermarket Pricing</h3>
+          <p>Compare online parts prices, freight and delivery in Germany and France across seven OE references. Filter by market segment or manufacturer article.</p>
+          <span class="report-link">Explore pricing</span>
+        </a>
+        <a class="report-tile" href="Critical_Battery_Materials_Market_Landscape.html" data-reveal>
+          <p class="eyebrow">Market research</p>
+          <h3>Critical Battery Materials</h3>
+          <p>EU27 battery-grade lithium, nickel and cobalt, including demand by chemistry, local production, supplier qualification, recycling and regulation.</p>
+          <span class="report-link">View report</span>
+        </a>
+      </div>
+    </section>
 
-<section id="work"><div class="wrap">
-  <div class="reveal"><div class="kicker">Selected work</div>
-  <h2>Project reports</h2>
-  <p class="sub">Explore the findings, market models and evidence behind each study. These are working research previews; independent review is pending and qualifications are shown alongside the analysis.</p></div>
-  <div class="grid">
+    <section id="method" class="site-frame band method" aria-labelledby="method-title">
+      <div class="section-intro" data-stagger>
+        <p class="eyebrow" data-reveal>Approach</p>
+        <h2 id="method-title" data-reveal>From your question to a clear market view</h2>
+        <p data-reveal>Five stages connect the research to your decision, with evidence and assumptions you can examine.</p>
+      </div>
+      <ol class="steps" role="list" data-stagger>
+        <li data-reveal><h3>Define</h3><p>Clarify your decision, market scope and the questions that matter.</p></li>
+        <li data-reveal><h3>Research</h3><p>Build the evidence on customers, competitors, channels and regulation.</p></li>
+        <li data-reveal><h3>Model</h3><p>Assess market size, growth and scenarios with transparent assumptions.</p></li>
+        <li data-reveal><h3>Challenge</h3><p>Check sources, test assumptions and investigate conflicting findings.</p></li>
+        <li data-reveal><h3>Deliver</h3><p>Present the findings, explain what they mean for your decision and identify next steps.</p></li>
+      </ol>
+    </section>
 
-    <a class="card reveal" style="--c:var(--primary)" href="Automotive_Brake_Pads_For_Passenger_Cars_Market_Landscape.html">
-      <span class="tag">Niche market research</span>
-      <h3>Automotive Brake Pads — Passenger Cars</h3>
-      <p>EU27 passenger-car brake pads: replacement demand, market scenarios, manufacturers and distribution,
-         with the implications of regenerative braking and Euro 7.</p>
-      <div class="chips"><span class="chip">replacement demand</span><span class="chip">market scenarios</span><span class="chip">routes to market</span></div>
-      <span class="go">View report <span class="arr">&rarr;</span></span>
-    </a>
+    <section id="stack" class="site-frame band evidence" aria-labelledby="evidence-title">
+      <div class="section-intro" data-stagger>
+        <p class="eyebrow" data-reveal>Evidence</p>
+        <h2 id="evidence-title" data-reveal>See the reasoning behind each finding</h2>
+        <p data-reveal>Research draws on official statistics, company disclosures, industry publications and relevant expert perspectives. Models show their assumptions and sensitivities. Reports flag conflicting evidence and open questions so you can judge what could change the conclusion.</p>
+      </div>
+      <ul class="topic-list evidence-types" aria-label="Evidence categories" role="list" data-reveal>
+        <li>Reported facts</li>
+        <li>Calculated estimates</li>
+        <li>Explicit assumptions</li>
+        <li>Open questions</li>
+      </ul>
+    </section>
+  </main>
 
-    <a class="card reveal" style="--c:oklch(0.55 0.12 245)" href="EV_Charging_Infrastructure_Landscape.html">
-      <span class="tag" style="--c:oklch(0.55 0.12 245)">Market research · working study</span>
-      <h3>EV Charging Infrastructure</h3>
-      <p>EU27 charging infrastructure: historical indicators, market-size estimates and scenarios, growth drivers, expert perspectives, value pools, competition, channels and regulation. Working study · model review pending.</p>
-      <div class="chips"><span class="chip">market scenarios</span><span class="chip">EAFO + ACEA</span><span class="chip">network value chain</span></div>
-      <span class="go" style="--c:oklch(0.55 0.12 245)">View report <span class="arr">&rarr;</span></span>
-    </a>
-
-    <a class="card reveal" style="--c:oklch(0.66 0.13 70)" href="Automotive_Aftermarket_Market_Landscape.html">
-      <span class="tag" style="--c:oklch(0.66 0.13 70)">Competitive Pricing</span>
-      <h3>Automotive Aftermarket — Pricing</h3>
-      <p>Compare online parts prices, freight and delivery in Germany and France across seven OE references.
-         Filter by market segment or exact manufacturer article.</p>
-      <div class="chips"><span class="chip">Germany + France</span><span class="chip">brand segments</span><span class="chip">delivered prices</span></div>
-      <span class="go" style="--c:oklch(0.66 0.13 70)">Explore pricing</span>
-    </a>
-
-    <a class="card reveal" style="--c:oklch(0.58 0.10 60)" href="Critical_Battery_Materials_Market_Landscape.html">
-      <span class="tag" style="--c:oklch(0.58 0.10 60)">Market research</span>
-      <h3>Critical Battery Materials</h3>
-      <p>EU27 battery-grade lithium, nickel and cobalt: demand by chemistry, local production scenarios,
-         supplier qualification, recycling and regulatory implications.</p>
-      <div class="chips"><span class="chip">value chain</span><span class="chip">import dependence</span><span class="chip">CRMA</span></div>
-      <span class="go" style="--c:oklch(0.58 0.10 60)">View report <span class="arr">&rarr;</span></span>
-    </a>
-
-  </div>
-</div></section>
-
-<section id="method" class="method"><div class="wrap reveal">
-  <div class="kicker">Our approach</div>
-  <h2>From your question to a clear market view</h2>
-  <p class="sub">Five stages connect the research to your decision, with evidence and assumptions you can examine.</p>
-  <div class="steps"><div class="step"><div class="s">1</div><h4>Define</h4><p>Clarify your decision, market scope and the questions that matter.</p></div><div class="step"><div class="s">2</div><h4>Research</h4><p>Build the evidence on customers, competitors, channels and regulation.</p></div><div class="step"><div class="s">3</div><h4>Model</h4><p>Assess market size, growth and scenarios with transparent assumptions.</p></div><div class="step"><div class="s">4</div><h4>Challenge</h4><p>Check sources, test assumptions and investigate conflicting findings.</p></div><div class="step"><div class="s">5</div><h4>Deliver</h4><p>Present a clear market story, business implications and priorities for action.</p></div></div>
-  <p class="muted" style="margin-top:24px"><strong>Know what the analysis rests on:</strong></p>
-  <div class="tiers">
-    <span class="tier" style="background:#16A34A">Reported facts</span>
-    <span class="tier" style="background:#2563EB">Calculated estimates</span>
-    <span class="tier" style="background:#D97706">Explicit assumptions</span>
-    <span class="tier" style="background:#DC2626">Open questions</span>
-  </div>
-</div></section>
-
-<section id="stack"><div class="wrap reveal">
-  <div class="kicker">Evidence you can examine</div>
-  <h2>A clear answer, with the reasoning behind it</h2>
-  <p class="sub">Research draws on official statistics, company disclosures, industry publications and relevant expert perspectives.
-     Market models show their assumptions and sensitivities. Conflicting evidence is investigated, and unresolved questions remain visible so you can judge what could change the conclusion.</p>
-</div></section>
-
-<footer id="contact"><div class="wrap">
-  <div class="mono" style="color:var(--ink-2);font-weight:600">Intellect &middot; <a href="mailto:Samaras.char@protonmail.com">Samaras.char@protonmail.com</a></div>
-  <div class="muted" style="margin-top:8px">
-    <a href="#work">Projects</a> &middot;
-    <a href="https://github.com/SamarasH">GitHub</a>
-    &nbsp;—&nbsp; Reports show source dates, assumptions and evidence qualifications.
-  </div>
-</div></footer>
-
-<script>
-// Motion-Driven: reveal on scroll (respects prefers-reduced-motion via CSS).
-(function(){
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    document.querySelectorAll('.reveal').forEach(function(e){ e.classList.add('in'); });
-    return;
-  }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { threshold:0.12 });
-  document.querySelectorAll('.reveal').forEach(function(e){ io.observe(e); });
-})();
-</script>
+  <footer id="contact" class="site-frame site-footer">
+    <div class="footer-inner" data-stagger>
+      <div data-reveal>
+        <h2>Discuss your project</h2>
+        <div class="footer-links">
+          <a href="https://samaras.intellectailab.eu/">Harris Samaras portfolio</a>
+          <a href="https://github.com/SamarasH">GitHub</a>
+        </div>
+      </div>
+      <a class="button" href="mailto:Samaras.char@protonmail.com" data-reveal>Email Intellect</a>
+    </div>
+  </footer>
 </body>
 </html>
