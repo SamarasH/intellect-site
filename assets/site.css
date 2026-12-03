@@ -124,6 +124,9 @@ body:is(.home, .report-page)::before {
 }
 .focus-grid dt { font-size: clamp(1.14rem, 2.5vw, 1.85rem); font-weight: 550; letter-spacing: -.04em; }
 .focus-grid dd { color: var(--site-muted); max-width: 24ch; margin-inline: auto; font-size: .92rem; text-wrap: balance; }
+.workflow-preview { margin-block: 0 clamp(1.25rem, 3vw, 2.25rem); }
+.workflow-flow { display: block; width: 100%; height: auto; aspect-ratio: 1.9; min-height: 420px; }
+@media (max-width: 42rem) { .workflow-flow { aspect-ratio: 1.35; min-height: 320px; } }
 
 .band { padding-block: clamp(2.8rem, 6vw, 5rem); }
 .section-intro { display: grid; justify-items: start; gap: .55rem; padding-inline: var(--site-padding); }
